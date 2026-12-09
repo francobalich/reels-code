@@ -1,0 +1,1635 @@
+{
+  "difficulties": [
+    {
+      "level": 1,
+      "time": "5–15 min",
+      "weight": 35,
+      "color": "#3ddc84"
+    },
+    {
+      "level": 2,
+      "time": "15–30 min",
+      "weight": 35,
+      "color": "#3d9bff"
+    },
+    {
+      "level": 3,
+      "time": "30–60 min",
+      "weight": 20,
+      "color": "#a66bff"
+    },
+    {
+      "level": 4,
+      "time": "1–3 h",
+      "weight": 8,
+      "color": "#ff9f3d"
+    },
+    {
+      "level": 5,
+      "time": "3–8 h",
+      "weight": 2,
+      "color": "#ff4d5e"
+    }
+  ],
+  "categories": [
+    {
+      "id": "games",
+      "name": "Videojuegos"
+    },
+    {
+      "id": "web",
+      "name": "Desarrollo web"
+    },
+    {
+      "id": "mobile",
+      "name": "Apps móviles"
+    },
+    {
+      "id": "robotics",
+      "name": "Robótica y electrónica"
+    },
+    {
+      "id": "fabrication",
+      "name": "Fabricación 3D y robótica"
+    },
+    {
+      "id": "vision",
+      "name": "Visión por computadora"
+    },
+    {
+      "id": "science",
+      "name": "Ciencia y simulación"
+    }
+  ],
+  "projects": [
+    {
+      "id": "pong",
+      "name": "Pong",
+      "category": "games",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "snake",
+      "name": "Snake",
+      "category": "games",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "flappy-bird",
+      "name": "Flappy Bird",
+      "category": "games",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "google-dinosaur",
+      "name": "Google Dinosaur",
+      "category": "games",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "piano-tiles",
+      "name": "Piano Tiles",
+      "category": "games",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "tetris",
+      "name": "Tetris",
+      "category": "games",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "pac-man",
+      "name": "Pac-Man",
+      "category": "games",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "mario-bros",
+      "name": "Mario Bros",
+      "category": "games",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "angry-birds",
+      "name": "Angry Birds",
+      "category": "games",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "space-invaders",
+      "name": "Space Invaders",
+      "category": "games",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "batalla-espacial",
+      "name": "Batalla espacial",
+      "category": "games",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "piedra-papel-o-tijera",
+      "name": "Piedra, papel o tijera",
+      "category": "games",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "carreras-3d",
+      "name": "Carreras 3D",
+      "category": "games",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "gta-2d",
+      "name": "GTA 2D",
+      "category": "games",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "pinball-virtual",
+      "name": "Pinball virtual",
+      "category": "games",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "juego-de-terror",
+      "name": "Juego de terror",
+      "category": "games",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "laberinto-3d",
+      "name": "Laberinto 3D",
+      "category": "games",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "futbol-virtual",
+      "name": "Fútbol virtual",
+      "category": "games",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "tetris-3d",
+      "name": "Tetris 3D",
+      "category": "games",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "minecraft-basico",
+      "name": "Minecraft básico",
+      "category": "games",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "parkour-3d",
+      "name": "Parkour 3D",
+      "category": "games",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "simulador-de-vuelo",
+      "name": "Simulador de vuelo",
+      "category": "games",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "simulador-espacial",
+      "name": "Simulador espacial",
+      "category": "games",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "montana-rusa",
+      "name": "Montaña rusa",
+      "category": "games",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "mundo-procedural",
+      "name": "Mundo procedural",
+      "category": "games",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "juego-multijugador",
+      "name": "Juego multijugador",
+      "category": "games",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "videojuego-generativo",
+      "name": "Videojuego generativo",
+      "category": "games",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "generador-qr",
+      "name": "Generador QR",
+      "category": "web",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "generador-de-contrasenas",
+      "name": "Generador de contraseñas",
+      "category": "web",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "calculadora-futurista",
+      "name": "Calculadora futurista",
+      "category": "web",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "cronometro",
+      "name": "Cronómetro",
+      "category": "web",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "ruleta-interactiva",
+      "name": "Ruleta interactiva",
+      "category": "web",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "generador-de-memes",
+      "name": "Generador de memes",
+      "category": "web",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "pizarra-interactiva",
+      "name": "Pizarra interactiva",
+      "category": "web",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "visualizador-musical",
+      "name": "Visualizador musical",
+      "category": "web",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "generador-de-logos",
+      "name": "Generador de logos",
+      "category": "web",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "calendario-inteligente",
+      "name": "Calendario inteligente",
+      "category": "web",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "mapa-interactivo",
+      "name": "Mapa interactivo",
+      "category": "web",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "planificador-de-viajes",
+      "name": "Planificador de viajes",
+      "category": "web",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "dj-virtual",
+      "name": "DJ virtual",
+      "category": "web",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "generador-musical",
+      "name": "Generador musical",
+      "category": "web",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "clon-spotify",
+      "name": "Clon Spotify",
+      "category": "web",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "clon-tinder",
+      "name": "Clon Tinder",
+      "category": "web",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "editor-fotografico",
+      "name": "Editor fotográfico",
+      "category": "web",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "generador-de-avatares",
+      "name": "Generador de avatares",
+      "category": "web",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "personaje-interactivo",
+      "name": "Personaje interactivo",
+      "category": "web",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "generador-de-mundos",
+      "name": "Generador de mundos",
+      "category": "web",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "pizarra-infinita",
+      "name": "Pizarra infinita",
+      "category": "web",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "escritorio-futurista",
+      "name": "Escritorio futurista",
+      "category": "web",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "editor-3d",
+      "name": "Editor 3D",
+      "category": "web",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "clon-jarvis",
+      "name": "Clon Jarvis",
+      "category": "web",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "asistente-holografico",
+      "name": "Asistente holográfico",
+      "category": "web",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "interfaz-holografica",
+      "name": "Interfaz holográfica",
+      "category": "web",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "estudio-virtual",
+      "name": "Estudio virtual",
+      "category": "web",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "laboratorio-virtual",
+      "name": "Laboratorio virtual",
+      "category": "web",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "asistente-multimodal",
+      "name": "Asistente multimodal",
+      "category": "web",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "editor-generativo",
+      "name": "Editor generativo",
+      "category": "web",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "proyector-interactivo",
+      "name": "Proyector interactivo",
+      "category": "web",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "contador-de-habitos",
+      "name": "Contador de hábitos",
+      "category": "mobile",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "temporizador-inteligente",
+      "name": "Temporizador inteligente",
+      "category": "mobile",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "medidor-de-ruido",
+      "name": "Medidor de ruido",
+      "category": "mobile",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "control-de-gastos",
+      "name": "Control de gastos",
+      "category": "mobile",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "organizador-personal",
+      "name": "Organizador personal",
+      "category": "mobile",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "asistente-de-estudio",
+      "name": "Asistente de estudio",
+      "category": "mobile",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "mascota-virtual",
+      "name": "Mascota virtual",
+      "category": "mobile",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "contador-de-calorias",
+      "name": "Contador de calorías",
+      "category": "mobile",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "traductor-instantaneo",
+      "name": "Traductor instantáneo",
+      "category": "mobile",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "contador-de-repeticiones",
+      "name": "Contador de repeticiones",
+      "category": "mobile",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "reconocedor-de-objetos-movil",
+      "name": "Reconocedor de objetos móvil",
+      "category": "mobile",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "identificador-de-plantas",
+      "name": "Identificador de plantas",
+      "category": "mobile",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "escaner-nutricional",
+      "name": "Escáner nutricional",
+      "category": "mobile",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "control-remoto",
+      "name": "Control remoto",
+      "category": "mobile",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "asistente-personal",
+      "name": "Asistente personal",
+      "category": "mobile",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "asistente-visual-multimodal",
+      "name": "Asistente visual multimodal",
+      "category": "mobile",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "control-domotico-integral",
+      "name": "Control domótico integral",
+      "category": "mobile",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "led-inteligente",
+      "name": "LED inteligente",
+      "category": "robotics",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "servomotor-programable",
+      "name": "Servomotor programable",
+      "category": "robotics",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "semaforo-led",
+      "name": "Semáforo LED",
+      "category": "robotics",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "medidor-de-distancia",
+      "name": "Medidor de distancia",
+      "category": "robotics",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "sensor-tactil",
+      "name": "Sensor táctil",
+      "category": "robotics",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "motor-dc",
+      "name": "Motor DC",
+      "category": "robotics",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "pantalla-lcd",
+      "name": "Pantalla LCD",
+      "category": "robotics",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "ojos-animados",
+      "name": "Ojos animados",
+      "category": "robotics",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "cara-robotica-lcd",
+      "name": "Cara robótica LCD",
+      "category": "robotics",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "radar-ultrasonico",
+      "name": "Radar ultrasónico",
+      "category": "robotics",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "alarma-laser",
+      "name": "Alarma láser",
+      "category": "robotics",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "lampara-rgb",
+      "name": "Lámpara RGB",
+      "category": "robotics",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "ventilador-automatico",
+      "name": "Ventilador automático",
+      "category": "robotics",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "boton-inteligente",
+      "name": "Botón inteligente",
+      "category": "robotics",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "sensor-de-movimiento",
+      "name": "Sensor de movimiento",
+      "category": "robotics",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "pantalla-conversacional",
+      "name": "Pantalla conversacional",
+      "category": "robotics",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "motor-por-proximidad",
+      "name": "Motor por proximidad",
+      "category": "robotics",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "motor-por-voz",
+      "name": "Motor por voz",
+      "category": "robotics",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "servo-seguidor-facial",
+      "name": "Servo seguidor facial",
+      "category": "robotics",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "cerradura-inteligente",
+      "name": "Cerradura inteligente",
+      "category": "robotics",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "robot-parlante",
+      "name": "Robot parlante",
+      "category": "robotics",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "control-bluetooth",
+      "name": "Control Bluetooth",
+      "category": "robotics",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "control-wifi",
+      "name": "Control WiFi",
+      "category": "robotics",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "brazo-con-servomotores",
+      "name": "Brazo con servomotores",
+      "category": "robotics",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "seguimiento-de-objetos",
+      "name": "Seguimiento de objetos",
+      "category": "robotics",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "iluminacion-gestual",
+      "name": "Iluminación gestual",
+      "category": "robotics",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "robot-bailarin",
+      "name": "Robot bailarín",
+      "category": "robotics",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "robot-explorador",
+      "name": "Robot explorador",
+      "category": "robotics",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "brazo-robotico-simple",
+      "name": "Brazo robótico simple",
+      "category": "robotics",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "camara-inteligente",
+      "name": "Cámara inteligente",
+      "category": "robotics",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "espejo-inteligente",
+      "name": "Espejo inteligente",
+      "category": "robotics",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "guante-inteligente",
+      "name": "Guante inteligente",
+      "category": "robotics",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "auto-controlado-remotamente",
+      "name": "Auto controlado remotamente",
+      "category": "robotics",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "robot-seguidor",
+      "name": "Robot seguidor",
+      "category": "robotics",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "casa-inteligente",
+      "name": "Casa inteligente",
+      "category": "robotics",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "auto-autonomo-basico",
+      "name": "Auto autónomo básico",
+      "category": "robotics",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "robot-autonomo",
+      "name": "Robot autónomo",
+      "category": "robotics",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "mascota-robotica",
+      "name": "Mascota robótica",
+      "category": "robotics",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "brazo-gestual",
+      "name": "Brazo gestual",
+      "category": "robotics",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "robot-camarografo",
+      "name": "Robot camarógrafo",
+      "category": "robotics",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "robot-dibujante",
+      "name": "Robot dibujante",
+      "category": "robotics",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "mano-robotica-basica",
+      "name": "Mano robótica básica",
+      "category": "robotics",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "caja-arduino",
+      "name": "Caja Arduino",
+      "category": "fabrication",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "carcasa-esp32",
+      "name": "Carcasa ESP32",
+      "category": "fabrication",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "carcasa-raspberry-pi",
+      "name": "Carcasa Raspberry Pi",
+      "category": "fabrication",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "soporte-servo",
+      "name": "Soporte servo",
+      "category": "fabrication",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "soporte-sensor",
+      "name": "Soporte sensor",
+      "category": "fabrication",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "soporte-led",
+      "name": "Soporte LED",
+      "category": "fabrication",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "soporte-protoboard",
+      "name": "Soporte protoboard",
+      "category": "fabrication",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "soporte-bateria",
+      "name": "Soporte batería",
+      "category": "fabrication",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "caja-electronica",
+      "name": "Caja electrónica",
+      "category": "fabrication",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "carcasa-lcd",
+      "name": "Carcasa LCD",
+      "category": "fabrication",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "carcasa-oled",
+      "name": "Carcasa OLED",
+      "category": "fabrication",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "boton-inteligente-impreso",
+      "name": "Botón inteligente impreso",
+      "category": "fabrication",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "lampara-personalizada",
+      "name": "Lámpara personalizada",
+      "category": "fabrication",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "soporte-ultrasonico",
+      "name": "Soporte ultrasónico",
+      "category": "fabrication",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "soporte-webcam",
+      "name": "Soporte webcam",
+      "category": "fabrication",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "caja-de-conexiones",
+      "name": "Caja de conexiones",
+      "category": "fabrication",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "soporte-motorizado",
+      "name": "Soporte motorizado",
+      "category": "fabrication",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "panel-de-control",
+      "name": "Panel de control",
+      "category": "fabrication",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "controlador-portatil",
+      "name": "Controlador portátil",
+      "category": "fabrication",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "ojo-robotico",
+      "name": "Ojo robótico",
+      "category": "fabrication",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "radar-motorizado",
+      "name": "Radar motorizado",
+      "category": "fabrication",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "ventilador-inteligente-impreso",
+      "name": "Ventilador inteligente impreso",
+      "category": "fabrication",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "caja-fuerte-electronica",
+      "name": "Caja fuerte electrónica",
+      "category": "fabrication",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "engranajes-motorizados",
+      "name": "Engranajes motorizados",
+      "category": "fabrication",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "bisagra-motorizada",
+      "name": "Bisagra motorizada",
+      "category": "fabrication",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "rueda-omnidireccional",
+      "name": "Rueda omnidireccional",
+      "category": "fabrication",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "plataforma-giratoria",
+      "name": "Plataforma giratoria",
+      "category": "fabrication",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "dispensador-electronico",
+      "name": "Dispensador electrónico",
+      "category": "fabrication",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "interruptor-motorizado",
+      "name": "Interruptor motorizado",
+      "category": "fabrication",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "articulacion-robotica",
+      "name": "Articulación robótica",
+      "category": "fabrication",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "carcasa-robotica",
+      "name": "Carcasa robótica",
+      "category": "fabrication",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "cabeza-robotica",
+      "name": "Cabeza robótica",
+      "category": "fabrication",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "dispensador-automatico",
+      "name": "Dispensador automático",
+      "category": "fabrication",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "camara-motorizada",
+      "name": "Cámara motorizada",
+      "category": "fabrication",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "mano-mecanica",
+      "name": "Mano mecánica",
+      "category": "fabrication",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "garra-motorizada",
+      "name": "Garra motorizada",
+      "category": "fabrication",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "mecanismo-caminante",
+      "name": "Mecanismo caminante",
+      "category": "fabrication",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "chasis-robotico",
+      "name": "Chasis robótico",
+      "category": "fabrication",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "puerta-automatica",
+      "name": "Puerta automática",
+      "category": "fabrication",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "joystick-personalizado",
+      "name": "Joystick personalizado",
+      "category": "fabrication",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "vehiculo-lunar-basico",
+      "name": "Vehículo lunar básico",
+      "category": "fabrication",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "robot-de-escritorio",
+      "name": "Robot de escritorio",
+      "category": "fabrication",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "garra-inteligente",
+      "name": "Garra inteligente",
+      "category": "fabrication",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "robot-dibujante-impreso",
+      "name": "Robot dibujante impreso",
+      "category": "fabrication",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "mano-robotica-impresa",
+      "name": "Mano robótica impresa",
+      "category": "fabrication",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "robot-caminante-simple",
+      "name": "Robot caminante simple",
+      "category": "fabrication",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "camara-seguidora",
+      "name": "Cámara seguidora",
+      "category": "fabrication",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "brazo-robotico-impreso",
+      "name": "Brazo robótico impreso",
+      "category": "fabrication",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "detector-facial",
+      "name": "Detector facial",
+      "category": "vision",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "detector-de-colores",
+      "name": "Detector de colores",
+      "category": "vision",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "contador-de-dedos",
+      "name": "Contador de dedos",
+      "category": "vision",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "detector-de-movimiento",
+      "name": "Detector de movimiento",
+      "category": "vision",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "filtros-faciales",
+      "name": "Filtros faciales",
+      "category": "vision",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "rastreador-corporal",
+      "name": "Rastreador corporal",
+      "category": "vision",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "contador-de-flexiones",
+      "name": "Contador de flexiones",
+      "category": "vision",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "espada-laser-virtual",
+      "name": "Espada láser virtual",
+      "category": "vision",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "reconocedor-de-objetos",
+      "name": "Reconocedor de objetos",
+      "category": "vision",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "seguimiento-ocular",
+      "name": "Seguimiento ocular",
+      "category": "vision",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "contador-de-personas",
+      "name": "Contador de personas",
+      "category": "vision",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "seguimiento-de-manos",
+      "name": "Seguimiento de manos",
+      "category": "vision",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "piano-invisible",
+      "name": "Piano invisible",
+      "category": "vision",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "mouse-gestual",
+      "name": "Mouse gestual",
+      "category": "vision",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "dibujo-gestual",
+      "name": "Dibujo gestual",
+      "category": "vision",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "bateria-invisible",
+      "name": "Batería invisible",
+      "category": "vision",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "control-gestual",
+      "name": "Control gestual",
+      "category": "vision",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "entrenador-virtual",
+      "name": "Entrenador virtual",
+      "category": "vision",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "piedra-papel-o-tijera-gestual",
+      "name": "Piedra, papel o tijera gestual",
+      "category": "vision",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "efectos-visuales-gestuales",
+      "name": "Efectos visuales gestuales",
+      "category": "vision",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "teclado-invisible",
+      "name": "Teclado invisible",
+      "category": "vision",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "traductor-de-gestos",
+      "name": "Traductor de gestos",
+      "category": "vision",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "probador-virtual",
+      "name": "Probador virtual",
+      "category": "vision",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "escaner-3d",
+      "name": "Escáner 3D",
+      "category": "vision",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "reconocedor-de-senas",
+      "name": "Reconocedor de señas",
+      "category": "vision",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "interfaz-gestual-3d",
+      "name": "Interfaz gestual 3D",
+      "category": "vision",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "realidad-aumentada",
+      "name": "Realidad aumentada",
+      "category": "vision",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "control-robotico-gestual",
+      "name": "Control robótico gestual",
+      "category": "vision",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "vision-aumentada",
+      "name": "Visión aumentada",
+      "category": "vision",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "holograma-interactivo",
+      "name": "Holograma interactivo",
+      "category": "vision",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "simulador-de-particulas",
+      "name": "Simulador de partículas",
+      "category": "science",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "ondas-sonoras",
+      "name": "Ondas sonoras",
+      "category": "science",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "pendulo-simple",
+      "name": "Péndulo simple",
+      "category": "science",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "fuegos-artificiales",
+      "name": "Fuegos artificiales",
+      "category": "science",
+      "difficulty": 1,
+      "completed": false
+    },
+    {
+      "id": "agujero-negro",
+      "name": "Agujero negro",
+      "category": "science",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "simulador-atomico",
+      "name": "Simulador atómico",
+      "category": "science",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "sistema-solar",
+      "name": "Sistema solar",
+      "category": "science",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "pendulo-doble",
+      "name": "Péndulo doble",
+      "category": "science",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "circuitos-interactivos",
+      "name": "Circuitos interactivos",
+      "category": "science",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "simulador-volcanico",
+      "name": "Simulador volcánico",
+      "category": "science",
+      "difficulty": 2,
+      "completed": false
+    },
+    {
+      "id": "tabla-periodica-3d",
+      "name": "Tabla periódica 3D",
+      "category": "science",
+      "difficulty": 3,
+      "completed": false,
+      "notes": "protones, neutrones y electrones por elemento"
+    },
+    {
+      "id": "colonia-de-hormigas",
+      "name": "Colonia de hormigas",
+      "category": "science",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "simulador-gravitacional",
+      "name": "Simulador gravitacional",
+      "category": "science",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "trafico-urbano",
+      "name": "Tráfico urbano",
+      "category": "science",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "adn-interactivo",
+      "name": "ADN interactivo",
+      "category": "science",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "ecosistema-virtual",
+      "name": "Ecosistema virtual",
+      "category": "science",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "redes-neuronales-3d",
+      "name": "Redes neuronales 3D",
+      "category": "science",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "simulador-de-terremotos",
+      "name": "Simulador de terremotos",
+      "category": "science",
+      "difficulty": 3,
+      "completed": false
+    },
+    {
+      "id": "simulador-de-fluidos",
+      "name": "Simulador de fluidos",
+      "category": "science",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "enjambre-robotico",
+      "name": "Enjambre robótico",
+      "category": "science",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "fabrica-virtual",
+      "name": "Fábrica virtual",
+      "category": "science",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "ciudad-inteligente",
+      "name": "Ciudad inteligente",
+      "category": "science",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "universo-procedural",
+      "name": "Universo procedural",
+      "category": "science",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "cuerpo-humano-3d",
+      "name": "Cuerpo humano 3D",
+      "category": "science",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "trafico-autonomo",
+      "name": "Tráfico autónomo",
+      "category": "science",
+      "difficulty": 4,
+      "completed": false
+    },
+    {
+      "id": "criaturas-evolutivas",
+      "name": "Criaturas evolutivas",
+      "category": "science",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "gemelo-digital",
+      "name": "Gemelo digital",
+      "category": "science",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "evolucion-artificial",
+      "name": "Evolución artificial",
+      "category": "science",
+      "difficulty": 5,
+      "completed": false
+    },
+    {
+      "id": "fabrica-automatizada",
+      "name": "Fábrica automatizada",
+      "category": "science",
+      "difficulty": 5,
+      "completed": false
+    }
+  ]
+}
