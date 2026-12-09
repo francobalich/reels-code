@@ -7,6 +7,7 @@ El código detrás de mis videos para redes. Cada carpeta es un proyecto indepen
 | Proyecto | Demo | Descripción |
 |---|---|---|
 | [arbol-navidad-3d](arbol-navidad-3d/) | [Probar](https://francobalich.github.io/reels-code/arbol-navidad-3d/) | Árbol de Navidad 3D en ASCII controlado con gestos de la mano (MediaPipe) |
+| [ano-nuevo-3d](ano-nuevo-3d/) | [Probar](https://francobalich.github.io/reels-code/ano-nuevo-3d/) | Año Nuevo en ASCII: cuenta regresiva con los dedos, fuegos artificiales y brindis 3D |
 
 ## Correr en local
 
