@@ -5,10 +5,12 @@ Un árbol de Navidad 3D hecho solo con caracteres y colores, controlado con la m
 | Gesto | Qué pasa |
 |---|---|
 | ✋ Mano abierta | Sobre el fondo de estrellas crece el árbol 3D (girando) |
-| ☝️ Índice arriba | Caen los regalos debajo del árbol, con rebote |
-| ✊ Puño | Aparece "FELIZ NAVIDAD" con efecto de decodificación y confeti |
+| ✋↔ Mano abierta moviéndose | Hace girar el árbol hacia donde movés la mano, con inercia |
+| ✌️ Victoria o 👍 pulgar arriba | Caen los regalos debajo del árbol, con rebote |
+| 👋 Saludar (mano abierta de lado a lado) | Aparece "FELIZ NAVIDAD" con efecto de decodificación y confeti |
+| 👎 Pulgar abajo | Reinicia todo para repetir la toma |
 
-Los pasos van en orden: árbol → regalos → mensaje. Así, cuando pasás de la mano abierta al índice, el puño que se forma un instante en el medio no dispara el mensaje antes de tiempo.
+Los pasos van en orden: árbol → regalos → saludo. Sobre la cámara se ve el seguimiento de los dedos (esqueleto de la mano con las puntas resaltadas) y el gesto que se está detectando; con `L` se oculta.
 
 ## Cómo correrlo
 
@@ -40,7 +42,7 @@ Los navegadores solo dejan reproducir sonido después de que tocás algo. Antes 
 - `M`: apagar o prender la música (los efectos siguen sonando)
 - `R`: reiniciar
 - `C`: mostrar u ocultar la cámara (sin cámara, el árbol usa toda la pantalla)
-- `L`: mostrar los puntos de la mano sobre la cámara
+- `L`: mostrar u ocultar el seguimiento de los dedos y el gesto detectado
 - `S`: mostrar u ocultar los datos técnicos (rotation, lights, chars, t)
 - `H`: ocultar el panel de ayuda (igual no sale en la grabación)
 - `F`: pantalla completa

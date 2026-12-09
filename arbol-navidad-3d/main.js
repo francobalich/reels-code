@@ -277,7 +277,7 @@ function startMessage() {
   sound.sfxMessage();
   for (let i = 0; i < 6; i++) setTimeout(() => burst(W * (0.15 + 0.14 * i), regionTop + (H - regionTop) * 0.1, 40), i * 140);
 }
-function reset() { sound.stopMusic(); stage = 0; treeStart = giftStart = msgStart = 0; particles.length = 0; layoutT = 0; }
+function reset() { sound.stopMusic(); spinVel = 0; stage = 0; treeStart = giftStart = msgStart = 0; particles.length = 0; layoutT = 0; }
 function advance() {
   if (stage === 0) startTree({ x: W / 2, y: regionTop + (H - regionTop) / 2 });
   else if (stage === 1) startGifts();
@@ -316,7 +316,8 @@ function renderScene(now, dt) {
   const tt = (now - treeStart) / 1000;
   const reveal = easeInOut(clamp((tt - 0.3) / 2.4, 0, 1)) * 1.1;
   const speed = 0.45 + 4 * Math.pow(1 - clamp(tt / 2.8, 0, 1), 2);
-  rot += dt * speed;
+  rot += dt * (speed + spinVel);
+  spinVel *= Math.exp(-dt * 1.8); // la inercia se va frenando
   const grow = 0.85 + 0.15 * easeOutCubic(clamp(tt / 2.6, 0, 1));
 
   layoutT += ((stage === 3 ? 1 : 0) - layoutT) * Math.min(1, dt * 2.2);
@@ -530,7 +531,7 @@ function drawParticles(dt) {
 }
 
 // ---------------------------------------------------------------- cámara con marco
-let showLandmarks = false, lastLm = null;
+let showLandmarks = true, lastLm = null;
 const BONES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
   [9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
 function roundRect(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
@@ -552,10 +553,26 @@ function drawCamera() {
   }
   if (showLandmarks && lastLm) {
     const px = (p) => x + (1 - p.x) * w, py = (p) => y + p.y * h;
-    ctx.strokeStyle = "#7CFC9A"; ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.shadowColor = "rgba(124,252,154,0.9)"; ctx.shadowBlur = 14;
+    ctx.strokeStyle = "rgba(124,252,154,0.9)"; ctx.lineWidth = 4;
     for (const [a, b] of BONES) { ctx.beginPath(); ctx.moveTo(px(lastLm[a]), py(lastLm[a])); ctx.lineTo(px(lastLm[b]), py(lastLm[b])); ctx.stroke(); }
-    ctx.fillStyle = "#FFD54A";
-    for (const p of lastLm) { ctx.beginPath(); ctx.arc(px(p), py(p), 5, 0, Math.PI * 2); ctx.fill(); }
+    ctx.shadowColor = "rgba(255,213,74,0.9)";
+    lastLm.forEach((p, i) => {
+      const tip = i === 4 || i === 8 || i === 12 || i === 16 || i === 20;
+      ctx.fillStyle = tip ? "#fff3b0" : "#FFD54A";
+      ctx.beginPath(); ctx.arc(px(p), py(p), tip ? 9 : 5, 0, Math.PI * 2); ctx.fill();
+      if (tip) { ctx.strokeStyle = "rgba(255,213,74,0.6)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(px(p), py(p), 15, 0, Math.PI * 2); ctx.stroke(); }
+    });
+    ctx.shadowBlur = 0;
+  }
+  // gesto detectado (estilo terminal), abajo a la izquierda del marco
+  if (showLandmarks && gestureName) {
+    ctx.font = "22px Menlo, monospace"; ctx.textBaseline = "middle";
+    const txt = `gesture: ${GESTURE_TXT[gestureName] || gestureName} ${gestureScore.toFixed(2)}`;
+    const tw = ctx.measureText(txt).width + 32;
+    roundRect(x + 18, y + h - 58, tw, 40, 20); ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fill();
+    ctx.fillStyle = "#7CFC9A"; ctx.fillText(txt, x + 34, y + h - 37);
   }
   ctx.restore();
   // marco
@@ -612,8 +629,30 @@ function frame(now) {
 // ---------------------------------------------------------------- MediaPipe
 let camError = "", recognizer = null, lastVideoTime = -1, status = "Iniciando…", gestureLabel = "—", hudOn = true, camOn = true;
 let cand = null, candSince = 0, stableG = null;
-const HOLD = { open: 250, point: 300, fist: 350 };
-const MAP = { Open_Palm: "open", Pointing_Up: "point", Closed_Fist: "fist" };
+const HOLD = { open: 250, victory: 300, thumbup: 300, thumbdown: 500 };
+const MAP = { Open_Palm: "open", Victory: "victory", Thumb_Up: "thumbup", Thumb_Down: "thumbdown" };
+const GESTURE_TXT = { Open_Palm: "✋ open_palm", Victory: "✌️ victory", Thumb_Up: "👍 thumb_up", Thumb_Down: "👎 thumb_down",
+  Closed_Fist: "✊ fist", Pointing_Up: "☝️ pointing_up", ILoveYou: "🤟 i_love_you", None: "· · ·" };
+let gestureName = "", gestureScore = 0;
+
+// 👋 saludo: mano abierta que va y viene de lado a lado
+const WAVE_THR = 0.04, waveHist = [];
+function detectWave(now, x, isOpen) {
+  if (!isOpen) { waveHist.length = 0; return false; }
+  waveHist.push({ t: now, x });
+  while (waveHist.length && now - waveHist[0].t > 1500) waveHist.shift();
+  let dir = 0, ext = waveHist[0].x, rev = 0;
+  for (const p of waveHist) {
+    const d = p.x - ext;
+    if (dir >= 0 && d < -WAVE_THR) { if (dir === 1) rev++; dir = -1; ext = p.x; }
+    else if (dir <= 0 && d > WAVE_THR) { if (dir === -1) rev++; dir = 1; ext = p.x; }
+    else if ((dir === 1 && p.x > ext) || (dir === -1 && p.x < ext)) ext = p.x;
+  }
+  return rev >= 2; // izquierda → derecha → izquierda (o al revés)
+}
+
+// girar el árbol: la mano abierta "empuja" la rotación
+let spinVel = 0, prevHandX = null;
 
 function classify(lm) { // respaldo por geometría
   const d = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y, lm[a].z - lm[b].z);
@@ -621,8 +660,7 @@ function classify(lm) { // respaldo por geometría
   const i = ext(8, 6), m = ext(12, 10), r = ext(16, 14), p = ext(20, 18);
   const n = i + m + r + p;
   if (n === 4) return "open";
-  if (i && !m && !r && !p) return "point";
-  if (n === 0) return "fist";
+  if (i && m && !r && !p) return "victory";
   return null;
 }
 
@@ -637,9 +675,20 @@ function detect(now) {
     const cat = res.gestures?.[0]?.[0];
     if (cat && cat.score > 0.5) g = MAP[cat.categoryName] || null;
     gestureLabel = cat ? `${cat.categoryName} (${cat.score.toFixed(2)})` : "mano";
+    gestureName = cat ? cat.categoryName : ""; gestureScore = cat ? cat.score : 0;
     if (!g) { g = classify(lm); if (g) gestureLabel += ` · geom: ${g}`; }
-  } else gestureLabel = "sin mano";
+  } else { gestureLabel = "sin mano"; gestureName = ""; }
   lastLm = lm;
+
+  // mano abierta: girar el árbol y detectar saludo
+  const open = g === "open";
+  if (lm && open && stage >= 1) {
+    const hx = 1 - lm[9].x; // espejado: coincide con lo que ves en pantalla
+    if (prevHandX !== null) spinVel -= (hx - prevHandX) * 28;
+    prevHandX = hx;
+  } else prevHandX = null;
+  if (stage === 2 && lm && detectWave(now, lm[9].x, open)) { waveHist.length = 0; startMessage(); }
+  else if (!(stage === 2 && lm)) waveHist.length = 0;
 
   if (g !== cand) { cand = g; candSince = now; }
   if (cand && cand !== stableG && now - candSince >= HOLD[cand]) { stableG = cand; onGesture(cand, lm); }
@@ -648,17 +697,17 @@ function detect(now) {
 
 function onGesture(g, lm) {
   if (g === "open" && stage === 0) startTree(lm ? toScreen(lm[9]) : { x: W / 2, y: H / 2 });
-  else if (g === "point" && stage === 1) startGifts();
-  else if (g === "fist" && stage === 2) startMessage();
+  else if ((g === "victory" || g === "thumbup") && stage === 1) startGifts();
+  else if (g === "thumbdown" && stage > 0) reset();
 }
 
 let hudNext = 0;
-const STAGE_TXT = ["Esperando ✋ mano abierta", "Árbol ✔ · ahora ☝️ índice arriba", "Regalos ✔ · ahora ✊ puño", "¡Feliz Navidad! ✔  (R para reiniciar)"];
+const STAGE_TXT = ["Esperando ✋ mano abierta", "Árbol ✔ · ahora ✌️ o 👍 (mano abierta = girar)", "Regalos ✔ · ahora 👋 saludá", "¡Feliz Navidad! ✔  (👎 o R para reiniciar)"];
 function updateHud(now) {
   if (now < hudNext) return; hudNext = now + 120;
   hud.textContent =
-    `✋ abrir mano → árbol   ☝️ índice → regalos   ✊ puño → mensaje\n` +
-    `[Espacio] avanzar · [R] reiniciar · [G] grabar · [M] música · [C] cámara · [L] puntos mano · [S] datos · [H] ocultar\n` +
+    `✋ abrir mano → árbol   ✌️/👍 → regalos   👋 saludar → mensaje   👎 → reiniciar   ✋↔ girar árbol\n` +
+    `[Espacio] avanzar · [R] reiniciar · [G] grabar · [M] música · [C] cámara · [L] dedos · [S] datos · [H] ocultar\n` +
     `Estado: ${status}\nGesto: ${gestureLabel}\nPaso: ${STAGE_TXT[stage]}\n` +
     `Sonido: ${!sound.audioReady() ? "🔇 tocá una tecla o hacé clic para activarlo" : sound.isMusicOn() ? "🔊 música activada" : "🔈 música apagada (efectos sí)"}\n` +
     (rec ? `● GRABANDO ${((now - recStart) / 1000).toFixed(1)} s · [G] para terminar` : `Grabación: [G] graba el lienzo 1080×1920 con audio`);
