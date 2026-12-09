@@ -1,6 +1,12 @@
 # Builder Roulette
 
-Una tragamonedas de un rodillo, con estética de laboratorio futurista, que sortea el próximo invento a construir con IA en la serie de videos. Está en formato vertical 1080×1920, listo para grabar Reels, TikTok y Shorts.
+Una tragamonedas de un rodillo, con estética de laboratorio futurista, que sortea el próximo invento a construir con IA en la serie de videos.
+
+Abrila en una tablet, una notebook o el teléfono y tocá **▶ SORTEAR** como intro de cada video. Nunca sortea sola: siempre espera tu toque.
+
+👉 https://francobalich.github.io/reels-code/builder-roulette/
+
+En tablet o teléfono podés agregarla a la pantalla de inicio ("Agregar a inicio") para abrirla a pantalla completa, sin la barra del navegador.
 
 ## Cómo sortea
 
@@ -23,9 +29,10 @@ Una tragamonedas de un rodillo, con estética de laboratorio futurista, que sort
 
 - **▶ SORTEAR** (o `Espacio`): tira el rodillo.
 - Después del sorteo podés elegir **↻ OTRA VEZ** para volver a sortear o **✓ COMPLETADO** para marcar el proyecto.
-- **☰ Catálogo y filtros** (o `C`): filtrás por categoría y dificultad, agregás, editás, borrás y marcás proyectos como pendientes o completados.
-- `M` o **♪** silencia el sonido · `G` graba el lienzo con audio · `H` oculta la ayuda · `F` pantalla completa.
-- `?hud=0` arranca sin la ayuda ni el botón del catálogo, para grabar limpio. `?spin` sortea solo al cargar.
+- **Catálogo y filtros:** filtrás por categoría y dificultad, agregás, editás, borrás y marcás proyectos como pendientes o completados.
+- `M` o **♪** silencia el sonido · `H` muestra la ayuda de teclas · `F` pantalla completa · `G` graba la pantalla en video (opcional).
+- **☰** (arriba a la izquierda) o `C`: abre el catálogo y los filtros.
+- `?hud=0` esconde también el botón ☰, para que la pantalla quede limpia.
 
 ## Catálogo
 

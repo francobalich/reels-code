@@ -2,6 +2,7 @@
 // 1) elige la dificultad con sus probabilidades (renormalizadas según los filtros)
 // 2) elige un proyecto disponible de ese nivel y frena el rodillo justo ahí.
 // El catálogo sale de data/projects.json y se guarda con sus cambios en LocalStorage.
+// Nunca sortea sola: espera a que toques ▶ SORTEAR (o Espacio).
 // Teclas: Espacio/Enter sortear · C catálogo y filtros · M sonido · G grabar · H ayuda · F pantalla completa
 
 // ---------------------------------------------------------------- utils
@@ -487,7 +488,7 @@ function setupPanel() {
 }
 
 // ---------------------------------------------------------------- help, recording, controls
-let hudOn = true, hudNext = 0, rec = null, recChunks = [], recStart = 0, hideChrome = false;
+let hudOn = false, hudNext = 0, rec = null, recChunks = [], recStart = 0, hideChrome = false;
 function updateHud(now) {
   if (!hudOn || now < hudNext) return; hudNext = now + 200;
   hud.textContent =
@@ -549,5 +550,4 @@ requestAnimationFrame(frame);
 loadData().then(() => {
   setupPanel(); idleStrip();
   phase = eligible().length ? "idle" : "empty";
-  if (params.has("spin")) setTimeout(spin, 600); // ?spin: sortea solo al cargar, para ensayar
 }).catch((err) => { console.error(err); hud.textContent = "No se pudo cargar data/projects.json. Abrilo con un servidor local."; });
