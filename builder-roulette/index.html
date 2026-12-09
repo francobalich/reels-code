@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Builder Roulette · el próximo invento al azar</title>
+  <style>
+    :root { --bg: #05080d; --line: #12303a; --cyan: #5ee7ff; --dim: #6f8a94; --gold: #ffc94a; }
+    /* Fondo claro afuera del lienzo: deja clarísimo qué parte es el reel (9:16). */
+    html, body { margin: 0; height: 100%; background: #f2f2f2; overflow: hidden; }
+    body { display: flex; align-items: center; justify-content: center; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+    canvas#scene { display: block; background: #000; box-shadow: 0 0 0 1px #d0d0d0, 0 10px 40px rgba(0,0,0,.18); }
+    #hud {
+      position: fixed; left: 14px; bottom: 12px; max-width: 46vw; color: #bdf3ff;
+      background: rgba(0, 0, 0, .65); padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--line); white-space: pre-wrap; z-index: 2; font-size: 12px;
+    }
+    #hud.rec { border-color: #ff5a5a; box-shadow: 0 0 0 2px rgba(255, 90, 90, .35); }
+    .hidden { display: none !important; }
+
+    #openPanel {
+      position: fixed; top: 12px; right: 14px; z-index: 3; cursor: pointer;
+      background: var(--bg); color: var(--cyan); border: 1px solid var(--line); border-radius: 8px;
+      padding: 8px 12px; font: inherit;
+    }
+    #panel {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 92vw); z-index: 4;
+      background: rgba(5, 8, 13, .97); color: #d6eef5; border-left: 1px solid var(--line);
+      display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0,0,0,.5);
+    }
+    #panel header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px; }
+    #panel h2 { margin: 0; font-size: 15px; color: var(--cyan); letter-spacing: .08em; }
+    #panel h3 { margin: 14px 0 8px; font-size: 12px; color: var(--dim); letter-spacing: .12em; text-transform: uppercase; }
+    #panel section { padding: 0 16px; }
+    #panel .scroll { overflow: auto; flex: 1; padding-bottom: 16px; }
+    #panel button, #panel input, #panel select {
+      font: inherit; color: inherit; background: #0b1219; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px;
+    }
+    #panel button { cursor: pointer; }
+    #panel button:hover { border-color: var(--cyan); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; user-select: none; }
+    .chip input { margin: 0; accent-color: var(--cyan); }
+    .chip.off { opacity: .45; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .row { display: flex; gap: 6px; align-items: center; margin: 4px 0; }
+    .row input[type=text] { flex: 1; min-width: 0; }
+    .list .row { padding: 3px 0; border-bottom: 1px solid #0d1a21; }
+    .list .row.done input[type=text] { text-decoration: line-through; opacity: .55; }
+    .list select { padding: 4px 2px; }
+    .muted { color: var(--dim); font-size: 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="hud">Cargando…</div>
+  <button id="openPanel" title="Catálogo y filtros (C)">☰ Catálogo y filtros</button>
+
+  <aside id="panel" class="hidden" aria-label="Catálogo y filtros">
+    <header>
+      <h2>CATÁLOGO Y FILTROS</h2>
+      <button id="closePanel" title="Cerrar (C)">✕</button>
+    </header>
+    <div class="scroll">
+      <section>
+        <h3>Categorías</h3>
+        <div class="chips" id="catFilters"></div>
+        <h3>Dificultad <span class="muted">(probabilidad renormalizada)</span></h3>
+        <div class="chips" id="levelFilters"></div>
+        <label class="row muted"><input type="checkbox" id="includeDone" /> incluir proyectos completados</label>
+        <p class="muted" id="eligibleInfo"></p>
+      </section>
+      <section>
+        <h3>Agregar proyecto</h3>
+        <form class="row" id="addForm">
+          <input type="text" id="addName" placeholder="Nombre del proyecto" required />
+          <select id="addCat"></select>
+          <select id="addLevel"></select>
+          <button type="submit">+</button>
+        </form>
+      </section>
+      <section>
+        <h3>Proyectos</h3>
+        <div class="row">
+          <input type="text" id="search" placeholder="Buscar…" />
+          <select id="statusFilter">
+            <option value="all">todos</option>
+            <option value="pending">pendientes</option>
+            <option value="done">completados</option>
+          </select>
+        </div>
+        <p class="muted">Marcá ✓ para completar · editá el nombre directo en la lista.</p>
+        <div class="list" id="list"></div>
+        <div class="actions">
+          <button id="exportJson" title="Descarga el catálogo actual como projects.json">Exportar JSON</button>
+          <button id="resetCatalog" title="Vuelve a data/projects.json y borra los cambios">Restaurar catálogo original</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
