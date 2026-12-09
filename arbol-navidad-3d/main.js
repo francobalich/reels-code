@@ -188,6 +188,7 @@ const hud = document.getElementById("hud");
 // Lienzo fijo 1080×1920 (9:16, formato reel). Se escala para entrar en la ventana
 // sin deformarse; lo que queda afuera es el fondo de la página (no se graba).
 const SW = 1080, SH = 1920, MARGIN = 56;
+const CAM_WIDTH = 0.72, CAM_MAX_H = 0.3; // tamaño de la cámara: % del ancho y alto máximo del lienzo
 const W = SW, H = SH;
 let fontSize, cellW, cellH, cols, rows, zbuf, chars, colors, font;
 let cam = { x: MARGIN, y: MARGIN, w: SW - 2 * MARGIN, h: ((SW - 2 * MARGIN) * 9) / 16 };
@@ -196,8 +197,8 @@ let regionTop = 0; // donde empieza la zona del árbol (debajo de la cámara)
 // el marco de la cámara copia la proporción real del video: nunca se estira
 function layoutCam() {
   const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
-  let w = SW - 2 * MARGIN, h = (w * vh) / vw;
-  const maxH = SH * 0.4;
+  let w = SW * CAM_WIDTH, h = (w * vh) / vw;
+  const maxH = SH * CAM_MAX_H;
   if (h > maxH) { h = maxH; w = (h * vw) / vh; }
   cam = { x: (SW - w) / 2, y: MARGIN, w, h };
   regionTop = camOn ? cam.y + cam.h + MARGIN * 0.4 : 0;
