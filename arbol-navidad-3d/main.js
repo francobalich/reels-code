@@ -4,6 +4,8 @@
 //   ✊ puño           → "FELIZ NAVIDAD"
 // Teclado: Espacio/→ avanzar · R reiniciar · H ocultar HUD · F pantalla completa
 
+import * as sound from "./audio.js";
+
 const MP_VERSION = "0.10.14";
 const MP_URL = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}/vision_bundle.mjs`;
 const MP_WASM = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}/wasm`;
@@ -181,34 +183,49 @@ const lctx = layer.getContext("2d");
 const bloom = document.createElement("canvas");
 const bctx = bloom.getContext("2d");
 const video = document.getElementById("cam");
-const pip = document.getElementById("pip");
-const pctx = pip.getContext("2d");
 const hud = document.getElementById("hud");
 
-let W, H, DPR, fontSize, cellW, cellH, cols, rows, zbuf, chars, colors, font;
-function resize() {
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = innerWidth; H = innerHeight;
-  for (const c of [canvas, layer]) { c.width = W * DPR; c.height = H * DPR; }
-  bloom.width = Math.ceil(W / 4); bloom.height = Math.ceil(H / 4);
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  lctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  fontSize = clamp(Math.round(Math.min(H, W * 1.6) / 100), 7, 15);
-  cellH = fontSize; cellW = fontSize * 0.62;
+// Lienzo fijo 1080×1920 (9:16, formato reel). Se escala para entrar en la ventana
+// sin deformarse; lo que queda afuera es el fondo de la página (no se graba).
+const SW = 1080, SH = 1920, MARGIN = 56;
+const CAM_WIDTH = 0.72, CAM_MAX_H = 0.3; // tamaño de la cámara: % del ancho y alto máximo del lienzo
+const W = SW, H = SH;
+let fontSize, cellW, cellH, cols, rows, zbuf, chars, colors, font;
+let cam = { x: MARGIN, y: MARGIN, w: SW - 2 * MARGIN, h: ((SW - 2 * MARGIN) * 9) / 16 };
+let regionTop = 0; // donde empieza la zona del árbol (debajo de la cámara)
+
+// el marco de la cámara copia la proporción real del video: nunca se estira
+function layoutCam() {
+  const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
+  let w = SW * CAM_WIDTH, h = (w * vh) / vw;
+  const maxH = SH * CAM_MAX_H;
+  if (h > maxH) { h = maxH; w = (h * vw) / vh; }
+  cam = { x: (SW - w) / 2, y: MARGIN, w, h };
+  regionTop = camOn ? cam.y + cam.h + MARGIN * 0.4 : 0;
+  buildMessage();
+}
+function setupStage() {
+  for (const c of [canvas, layer]) { c.width = SW; c.height = SH; }
+  bloom.width = SW / 4; bloom.height = SH / 4;
+  fontSize = 14; cellH = fontSize; cellW = fontSize * 0.62;
   cols = Math.ceil(W / cellW); rows = Math.ceil(H / cellH);
   zbuf = new Float32Array(cols * rows);
   chars = new Array(cols * rows).fill(null);
   colors = new Array(cols * rows).fill(null);
   font = `${fontSize}px Menlo, "SF Mono", "Courier New", monospace`;
-  buildMessage();
+  layoutCam();
+}
+function fit() {
+  const s = Math.min(innerWidth / SW, innerHeight / SH);
+  canvas.style.width = `${Math.floor(SW * s)}px`;
+  canvas.style.height = `${Math.floor(SH * s)}px`;
 }
 
 // ---------------------------------------------------------------- mensaje ASCII
 let msgCells = [];
 function buildMessage() {
-  const portrait = W / H < 0.9;
-  const lines = portrait ? ["FELIZ", "NAVIDAD"] : ["FELIZ NAVIDAD"];
-  const top = Math.round(rows * 0.035), regionH = Math.round(rows * (portrait ? 0.22 : 0.22));
+  const lines = ["FELIZ", "NAVIDAD"];
+  const top = Math.round(regionTop / cellH) + 1, regionH = Math.round(((H - regionTop) / cellH) * 0.2);
   const k = cellH / cellW;
   const off = document.createElement("canvas");
   off.width = cols; off.height = regionH;
@@ -251,16 +268,18 @@ function startTree(p) {
   if (stage !== 0) return;
   stage = 1; treeStart = performance.now(); origin = p; starBurstDone = false;
   burst(p.x, p.y, 50, [P.yellow, P.lime, P.spark, P.white]);
+  sound.sfxTree(); sound.startMusic();
 }
 function startGifts() { if (stage === 1) { stage = 2; giftStart = performance.now(); giftLanded.fill(false); } }
 function startMessage() {
   if (stage !== 2) return;
   stage = 3; msgStart = performance.now();
-  for (let i = 0; i < 6; i++) setTimeout(() => burst(W * (0.15 + 0.14 * i), H * 0.14, 40), i * 140);
+  sound.sfxMessage();
+  for (let i = 0; i < 6; i++) setTimeout(() => burst(W * (0.15 + 0.14 * i), regionTop + (H - regionTop) * 0.1, 40), i * 140);
 }
-function reset() { stage = 0; treeStart = giftStart = msgStart = 0; particles.length = 0; layoutT = 0; }
+function reset() { sound.stopMusic(); spinVel = 0; stage = 0; treeStart = giftStart = msgStart = 0; particles.length = 0; layoutT = 0; }
 function advance() {
-  if (stage === 0) startTree({ x: W / 2, y: H / 2 });
+  if (stage === 0) startTree({ x: W / 2, y: regionTop + (H - regionTop) / 2 });
   else if (stage === 1) startGifts();
   else if (stage === 2) startMessage();
 }
@@ -297,11 +316,13 @@ function renderScene(now, dt) {
   const tt = (now - treeStart) / 1000;
   const reveal = easeInOut(clamp((tt - 0.3) / 2.4, 0, 1)) * 1.1;
   const speed = 0.45 + 4 * Math.pow(1 - clamp(tt / 2.8, 0, 1), 2);
-  rot += dt * speed;
+  rot += dt * (speed + spinVel);
+  spinVel *= Math.exp(-dt * 1.8); // la inercia se va frenando
   const grow = 0.85 + 0.15 * easeOutCubic(clamp(tt / 2.6, 0, 1));
 
   layoutT += ((stage === 3 ? 1 : 0) - layoutT) * Math.min(1, dt * 2.2);
-  const top = lerp(0.06, 0.28, layoutT) * H, bottom = 0.93 * H;
+  const RH = H - regionTop;
+  const top = regionTop + lerp(0.04, 0.25, layoutT) * RH, bottom = regionTop + 0.9 * RH;
   let scale = (bottom - top) / 2.65;
   scale = Math.min(scale, (W * 0.95) / 2.5);
   const cx = W / 2;
@@ -400,6 +421,7 @@ function renderScene(now, dt) {
       const xr = gx * ca + gz * sa, zr = -gx * sa + gz * ca;
       const yr = -1 * ct + zr * st, zz = 1 * st + zr * ct, s = (D / (zz + D)) * scale;
       burst(cx + xr * s, cyS - yr * s, 18, [g.pal, g.rib, P.spark]);
+      sound.sfxGift();
     }
   }
 
@@ -493,22 +515,86 @@ function renderScene(now, dt) {
     lctx.fillText(`chars    ${statChars.toLocaleString("en-US")}`, x0, yb + cellH * 2.4);
     lctx.fillStyle = P.orange[LV - 6];
     const tl = `t ${statT.toFixed(1)}`;
-    lctx.fillText(tl, W - cellW * (tl.length + 1), cellH);
+    lctx.fillText(tl, W - cellW * (tl.length + 1), regionTop + cellH * 0.5);
   }
-  // partículas
+}
+
+function drawParticles(dt) {
+  ctx.font = font; ctx.textBaseline = "top";
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
     p.vy += 420 * dt; p.vx *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.dec * dt;
     if (p.life <= 0 || p.y > H + 20) { particles.splice(i, 1); continue; }
-    lctx.fillStyle = p.pal[lvl(p.life)];
-    lctx.fillText(p.ch, p.x, p.y);
+    ctx.fillStyle = p.pal[lvl(p.life)];
+    ctx.fillText(p.ch, p.x, p.y);
   }
 }
 
-function toScreen(lm) {
-  const vw = video.videoWidth || 1280, vh = video.videoHeight || 720;
-  const s = Math.max(W / vw, H / vh), dw = vw * s, dh = vh * s;
-  return { x: W - ((W - dw) / 2 + lm.x * dw), y: (H - dh) / 2 + lm.y * dh };
+// ---------------------------------------------------------------- cámara con marco
+let showLandmarks = true, lastLm = null;
+const BONES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
+  [9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+function roundRect(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
+function drawCamera() {
+  if (!camOn) return;
+  const { x, y, w, h } = cam, r = 28;
+  ctx.save();
+  roundRect(x, y, w, h, r); ctx.clip();
+  if (video.videoWidth) {
+    ctx.save(); ctx.translate(x + w, y); ctx.scale(-1, 1); // espejo
+    ctx.drawImage(video, 0, 0, w, h);                       // misma proporción que el video
+    ctx.restore();
+  } else {
+    ctx.fillStyle = "#0b100c"; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = P.dash[LV - 8]; ctx.font = "30px Menlo, monospace";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("esperando cámara…", x + w / 2, y + h / 2);
+    ctx.textAlign = "left";
+  }
+  if (showLandmarks && lastLm) {
+    const px = (p) => x + (1 - p.x) * w, py = (p) => y + p.y * h;
+    ctx.lineCap = "round";
+    ctx.shadowColor = "rgba(124,252,154,0.9)"; ctx.shadowBlur = 14;
+    ctx.strokeStyle = "rgba(124,252,154,0.9)"; ctx.lineWidth = 4;
+    for (const [a, b] of BONES) { ctx.beginPath(); ctx.moveTo(px(lastLm[a]), py(lastLm[a])); ctx.lineTo(px(lastLm[b]), py(lastLm[b])); ctx.stroke(); }
+    ctx.shadowColor = "rgba(255,213,74,0.9)";
+    lastLm.forEach((p, i) => {
+      const tip = i === 4 || i === 8 || i === 12 || i === 16 || i === 20;
+      ctx.fillStyle = tip ? "#fff3b0" : "#FFD54A";
+      ctx.beginPath(); ctx.arc(px(p), py(p), tip ? 9 : 5, 0, Math.PI * 2); ctx.fill();
+      if (tip) { ctx.strokeStyle = "rgba(255,213,74,0.6)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(px(p), py(p), 15, 0, Math.PI * 2); ctx.stroke(); }
+    });
+    ctx.shadowBlur = 0;
+  }
+  // gesto detectado (estilo terminal), abajo a la izquierda del marco
+  if (showLandmarks && gestureName) {
+    ctx.font = "22px Menlo, monospace"; ctx.textBaseline = "middle";
+    const txt = `gesture: ${GESTURE_TXT[gestureName] || gestureName} ${gestureScore.toFixed(2)}`;
+    const tw = ctx.measureText(txt).width + 32;
+    roundRect(x + 18, y + h - 58, tw, 40, 20); ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fill();
+    ctx.fillStyle = "#7CFC9A"; ctx.fillText(txt, x + 34, y + h - 37);
+  }
+  ctx.restore();
+  // marco
+  ctx.save();
+  roundRect(x, y, w, h, r);
+  ctx.strokeStyle = "rgba(124,252,154,0.55)"; ctx.lineWidth = 3;
+  ctx.shadowColor = "rgba(124,252,154,0.6)"; ctx.shadowBlur = 18; ctx.stroke();
+  ctx.restore();
+  // etiqueta estilo terminal
+  ctx.save();
+  ctx.font = "22px Menlo, monospace"; ctx.textBaseline = "middle";
+  const lw = ctx.measureText("cam_01").width + 62;
+  roundRect(x + 18, y + 18, lw, 40, 20); ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fill();
+  ctx.fillStyle = Math.sin(performance.now() * 0.005) > -0.3 ? "#ff5a5a" : "#5a2020";
+  ctx.beginPath(); ctx.arc(x + 40, y + 38, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#d6e8d6"; ctx.fillText("cam_01", x + 58, y + 39);
+  ctx.restore();
+}
+
+function toScreen(lm) { // landmark → posición dentro del marco de la cámara
+  if (!camOn) return { x: W / 2, y: H / 2 };
+  return { x: cam.x + (1 - lm.x) * cam.w, y: cam.y + lm.y * cam.h };
 }
 
 let last = performance.now();
@@ -534,15 +620,39 @@ function frame(now) {
   ctx.globalAlpha = 0.4; ctx.drawImage(bloom, 0, 0, W, H);
   ctx.globalAlpha = 1; ctx.drawImage(layer, 0, 0, W, H);
   ctx.globalCompositeOperation = "source-over";
+  drawCamera();
+  drawParticles(dt);
   updateHud(now);
   requestAnimationFrame(frame);
 }
 
 // ---------------------------------------------------------------- MediaPipe
-let camError = "", recognizer = null, lastVideoTime = -1, status = "Iniciando…", gestureLabel = "—", hudOn = true, camOn = false;
+let camError = "", recognizer = null, lastVideoTime = -1, status = "Iniciando…", gestureLabel = "—", hudOn = true, camOn = true;
 let cand = null, candSince = 0, stableG = null;
-const HOLD = { open: 250, point: 300, fist: 350 };
-const MAP = { Open_Palm: "open", Pointing_Up: "point", Closed_Fist: "fist" };
+const HOLD = { open: 250, victory: 300, thumbup: 300, thumbdown: 500 };
+const MAP = { Open_Palm: "open", Victory: "victory", Thumb_Up: "thumbup", Thumb_Down: "thumbdown" };
+const GESTURE_TXT = { Open_Palm: "✋ open_palm", Victory: "✌️ victory", Thumb_Up: "👍 thumb_up", Thumb_Down: "👎 thumb_down",
+  Closed_Fist: "✊ fist", Pointing_Up: "☝️ pointing_up", ILoveYou: "🤟 i_love_you", None: "· · ·" };
+let gestureName = "", gestureScore = 0;
+
+// 👋 saludo: mano abierta que va y viene de lado a lado
+const WAVE_THR = 0.04, waveHist = [];
+function detectWave(now, x, isOpen) {
+  if (!isOpen) { waveHist.length = 0; return false; }
+  waveHist.push({ t: now, x });
+  while (waveHist.length && now - waveHist[0].t > 1500) waveHist.shift();
+  let dir = 0, ext = waveHist[0].x, rev = 0;
+  for (const p of waveHist) {
+    const d = p.x - ext;
+    if (dir >= 0 && d < -WAVE_THR) { if (dir === 1) rev++; dir = -1; ext = p.x; }
+    else if (dir <= 0 && d > WAVE_THR) { if (dir === -1) rev++; dir = 1; ext = p.x; }
+    else if ((dir === 1 && p.x > ext) || (dir === -1 && p.x < ext)) ext = p.x;
+  }
+  return rev >= 2; // izquierda → derecha → izquierda (o al revés)
+}
+
+// girar el árbol: la mano abierta "empuja" la rotación
+let spinVel = 0, prevHandX = null;
 
 function classify(lm) { // respaldo por geometría
   const d = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y, lm[a].z - lm[b].z);
@@ -550,8 +660,7 @@ function classify(lm) { // respaldo por geometría
   const i = ext(8, 6), m = ext(12, 10), r = ext(16, 14), p = ext(20, 18);
   const n = i + m + r + p;
   if (n === 4) return "open";
-  if (i && !m && !r && !p) return "point";
-  if (n === 0) return "fist";
+  if (i && m && !r && !p) return "victory";
   return null;
 }
 
@@ -566,9 +675,20 @@ function detect(now) {
     const cat = res.gestures?.[0]?.[0];
     if (cat && cat.score > 0.5) g = MAP[cat.categoryName] || null;
     gestureLabel = cat ? `${cat.categoryName} (${cat.score.toFixed(2)})` : "mano";
+    gestureName = cat ? cat.categoryName : ""; gestureScore = cat ? cat.score : 0;
     if (!g) { g = classify(lm); if (g) gestureLabel += ` · geom: ${g}`; }
-  } else gestureLabel = "sin mano";
-  drawPip(lm);
+  } else { gestureLabel = "sin mano"; gestureName = ""; }
+  lastLm = lm;
+
+  // mano abierta: girar el árbol y detectar saludo
+  const open = g === "open";
+  if (lm && open && stage >= 1) {
+    const hx = 1 - lm[9].x; // espejado: coincide con lo que ves en pantalla
+    if (prevHandX !== null) spinVel -= (hx - prevHandX) * 28;
+    prevHandX = hx;
+  } else prevHandX = null;
+  if (stage === 2 && lm && detectWave(now, lm[9].x, open)) { waveHist.length = 0; startMessage(); }
+  else if (!(stage === 2 && lm)) waveHist.length = 0;
 
   if (g !== cand) { cand = g; candSince = now; }
   if (cand && cand !== stableG && now - candSince >= HOLD[cand]) { stableG = cand; onGesture(cand, lm); }
@@ -577,38 +697,49 @@ function detect(now) {
 
 function onGesture(g, lm) {
   if (g === "open" && stage === 0) startTree(lm ? toScreen(lm[9]) : { x: W / 2, y: H / 2 });
-  else if (g === "point" && stage === 1) startGifts();
-  else if (g === "fist" && stage === 2) startMessage();
-}
-
-const BONES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
-  [9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
-function drawPip(lm) {
-  if (!hudOn || !camOn) return;
-  const w = pip.width, h = pip.height;
-  pctx.save(); pctx.translate(w, 0); pctx.scale(-1, 1);
-  pctx.drawImage(video, 0, 0, w, h);
-  if (lm) {
-    pctx.strokeStyle = "#7CFC9A"; pctx.lineWidth = 2;
-    for (const [a, b] of BONES) {
-      pctx.beginPath(); pctx.moveTo(lm[a].x * w, lm[a].y * h); pctx.lineTo(lm[b].x * w, lm[b].y * h); pctx.stroke();
-    }
-    pctx.fillStyle = "#FFD54A";
-    for (const p of lm) { pctx.beginPath(); pctx.arc(p.x * w, p.y * h, 3, 0, Math.PI * 2); pctx.fill(); }
-  }
-  pctx.restore();
+  else if ((g === "victory" || g === "thumbup") && stage === 1) startGifts();
+  else if (g === "thumbdown" && stage > 0) reset();
 }
 
 let hudNext = 0;
-const STAGE_TXT = ["Esperando ✋ mano abierta", "Árbol ✔ · ahora ☝️ índice arriba", "Regalos ✔ · ahora ✊ puño", "¡Feliz Navidad! ✔  (R para reiniciar)"];
+const STAGE_TXT = ["Esperando ✋ mano abierta", "Árbol ✔ · ahora ✌️ o 👍 (mano abierta = girar)", "Regalos ✔ · ahora 👋 saludá", "¡Feliz Navidad! ✔  (👎 o R para reiniciar)"];
 function updateHud(now) {
   if (now < hudNext) return; hudNext = now + 120;
   hud.textContent =
-    `✋ abrir mano → árbol   ☝️ índice → regalos   ✊ puño → mensaje\n` +
-    `[Espacio] avanzar · [R] reiniciar · [H] ocultar esto · [S] datos · [C] cámara · [F] pantalla completa\n` +
-    `Estado: ${status}\nGesto: ${gestureLabel}\nPaso: ${STAGE_TXT[stage]}`;
+    `✋ abrir mano → árbol   ✌️/👍 → regalos   👋 saludar → mensaje   👎 → reiniciar   ✋↔ girar árbol\n` +
+    `[Espacio] avanzar · [R] reiniciar · [G] grabar · [M] música · [C] cámara · [L] dedos · [S] datos · [H] ocultar\n` +
+    `Estado: ${status}\nGesto: ${gestureLabel}\nPaso: ${STAGE_TXT[stage]}\n` +
+    `Sonido: ${!sound.audioReady() ? "🔇 tocá una tecla o hacé clic para activarlo" : sound.isMusicOn() ? "🔊 música activada" : "🔈 música apagada (efectos sí)"}\n` +
+    (rec ? `● GRABANDO ${((now - recStart) / 1000).toFixed(1)} s · [G] para terminar` : `Grabación: [G] graba el lienzo 1080×1920 con audio`);
+  hud.classList.toggle("rec", !!rec);
 }
-function setHud(on) { hudOn = on; hud.classList.toggle("hidden", !on); pip.classList.toggle("hidden", !(on && camOn)); document.body.style.cursor = on ? "default" : "none"; }
+function setHud(on) { hudOn = on; hud.classList.toggle("hidden", !on); }
+
+// ---------------------------------------------------------------- grabación (video + audio)
+let rec = null, recChunks = [], recStart = 0;
+function toggleRec() {
+  if (rec) { rec.stop(); return; }
+  sound.initAudio();
+  const stream = canvas.captureStream(60);
+  const a = sound.audioStream();
+  if (a) for (const t of a.getAudioTracks()) stream.addTrack(t);
+  const types = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"];
+  const mimeType = types.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
+  const r = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 16_000_000 });
+  recChunks = [];
+  r.ondataavailable = (e) => { if (e.data.size) recChunks.push(e.data); };
+  r.onstop = () => {
+    const blob = new Blob(recChunks, { type: r.mimeType });
+    const ext = r.mimeType.includes("mp4") ? "mp4" : "webm";
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `arbol-navidad-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.${ext}`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    rec = null;
+  };
+  r.start(250); rec = r; recStart = performance.now();
+}
 
 async function initCamera() {
   try {
@@ -634,17 +765,24 @@ async function initVision() {
 }
 
 // ---------------------------------------------------------------- arranque
-addEventListener("resize", resize);
+addEventListener("resize", fit);
+addEventListener("pointerdown", () => sound.initAudio());
 addEventListener("keydown", (e) => {
+  sound.initAudio(); // el navegador solo permite sonido después de una interacción
   const k = e.key.toLowerCase();
   if (k === " " || k === "arrowright" || k === "enter") { e.preventDefault(); advance(); }
   else if (k === "r") reset();
   else if (k === "h") setHud(!hudOn);
   else if (k === "s") showStats = !showStats;
-  else if (k === "c") { camOn = !camOn; setHud(hudOn); }
+  else if (k === "c") { camOn = !camOn; layoutCam(); }
+  else if (k === "l") showLandmarks = !showLandmarks;
+  else if (k === "m") sound.toggleMusic();
+  else if (k === "g") toggleRec();
   else if (k === "f") { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
 });
-resize();
+video.addEventListener("loadedmetadata", layoutCam);
+setupStage();
+fit();
 setHud(true);
 requestAnimationFrame(frame);
 (async () => {
