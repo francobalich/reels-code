@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Árbol de Navidad 3D ASCII · MediaPipe</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+    canvas#scene { display: block; width: 100vw; height: 100vh; }
+    #cam { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+    #pip {
+      position: fixed; top: 12px; right: 12px; width: 220px; aspect-ratio: 4 / 3;
+      border-radius: 10px; border: 1px solid #2a2a2a; opacity: .9; background: #111;
+    }
+    #hud {
+      position: fixed; left: 14px; bottom: 12px; max-width: 70vw;
+      font: 12px/1.55 ui-monospace, Menlo, Consolas, monospace; color: #b8f5c0;
+      background: rgba(0, 0, 0, .6); padding: 10px 12px; border-radius: 8px;
+      border: 1px solid #1f3a24; white-space: pre-wrap;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="pip" width="320" height="240"></canvas>
+  <div id="hud">Cargando…</div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
