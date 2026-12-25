@@ -678,7 +678,7 @@ function frame(now) {
 // ---------------------------------------------------------------- MediaPipe + gestos
 let camError = "", recognizer = null, lastVideoTime = -1, status = "Iniciando…", gestureLabel = "—", hudOn = true;
 let cand = null, candSince = 0, stableG = null;
-const HOLD = { open: 250, n3: 350, n2: 300, n1: 300, fist: 300, thumbup: 350, thumbdown: 500, rock: 500 };
+const HOLD = { open: 250, n3: 350, n2: 300, n1: 300, fist: 300, thumbup: 350, thumbdown: 500 };
 
 function fingers(lm) {
   const d = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y, lm[a].z - lm[b].z);
@@ -690,13 +690,26 @@ function fingers(lm) {
 function classify(name, f) {
   if (name === "Thumb_Up") return "thumbup";
   if (name === "Thumb_Down") return "thumbdown";
-  if (name === "ILoveYou" || (f.i && f.p && !f.m && !f.r)) return "rock"; // 🤘 o 🤟 (antes de contar dedos: 🤟 suma 3)
   if (name === "Closed_Fist" || f.n === 0) return "fist";
   if (name === "Open_Palm" || f.n >= 4) return "open";
   if (name === "Victory" || (f.n === 2 && f.i && f.m)) return "n2";
   if (name === "Pointing_Up" || (f.n === 1 && f.i)) return "n1";
   if (f.n === 3) return "n3";
   return null;
+}
+
+// ✊ puño sostenido 2 s: oculta o muestra la ayuda (una vez por puño; tolera cortes breves de detección)
+const FIST_MS = 2000, FIST_GAP = 250;
+let fistStart = 0, fistSeen = 0, fistDone = false;
+function fistHeld(now, isFist) {
+  if (now - fistSeen > FIST_GAP) { fistStart = 0; fistDone = false; }
+  if (!isFist) return false;
+  if (!fistStart) fistStart = now;
+  fistSeen = now;
+  if (fistDone) return false;
+  gestureLabel += ` · ✊ ${((now - fistStart) / 1000).toFixed(1)}/2 s`;
+  if (now - fistStart < FIST_MS) return false;
+  return (fistDone = true);
 }
 
 // 👋 saludo: mano abierta que va y viene de lado a lado
@@ -757,16 +770,16 @@ function detect(now) {
   if (g !== cand) { cand = g; candSince = now; }
   if (cand && cand !== stableG && now - candSince >= HOLD[cand]) { stableG = cand; onGesture(cand, lm, now); }
   if (!cand && now - candSince > 400) stableG = null;
+  if (fistHeld(now, g === "fist")) setHud(!hudOn); // después de onGesture: el puño del BOOM no cuenta
 }
 function onGesture(g, lm, now) {
   if (g === "open" && stage === 0) startCity(lm ? toScreen(lm[9]) : { x: W / 2, y: H / 2 });
   else if (g === "n3" && stage === 1) { countdownToken++; startDigit(3); }
   else if (g === "n2" && stage === 2 && digit === 3) startDigit(2);
   else if (g === "n1" && stage === 2 && digit === 2) startDigit(1);
-  else if (g === "fist" && stage === 2 && digit === 1) boom();
+  else if (g === "fist" && stage === 2 && digit === 1) { boom(); fistDone = true; } // ese puño no toca la ayuda
   else if (g === "thumbup" && stage === 3 && now - boomStart > 1500) startToast();
   else if (g === "thumbdown" && stage > 0) reset();
-  else if (g === "rock") setHud(!hudOn); // 🤘 oculta o muestra la ayuda, en cualquier momento
 }
 
 let hudNext = 0;
@@ -783,7 +796,7 @@ function stageText() {
 function updateHud(now) {
   if (now < hudNext) return; hudNext = now + 120;
   hud.textContent =
-    `✋ ciudad   3·2·1 dedos → cuenta   ✊ ¡boom!   👍 brindis   👋 final   👌 fuego artificial   👎 reiniciar   🤘 ocultar/mostrar esto\n` +
+    `✋ ciudad   3·2·1 dedos → cuenta   ✊ ¡boom!   👍 brindis   👋 final   👌 fuego artificial   👎 reiniciar   ✊ 2 s: ocultar/mostrar esto\n` +
     `[Espacio] avanzar · [P] fuego · [R] reiniciar · [G] grabar · [M] música · [C] cámara · [L] dedos · [S] datos · [H] ocultar\n` +
     `Estado: ${status}\nGesto: ${gestureLabel}\nPaso: ${stageText()}\n` +
     `Sonido: ${!sound.audioReady() ? "🔇 tocá una tecla o hacé clic para activarlo" : sound.isMusicOn() ? "🔊 música activada" : "🔈 música apagada (efectos sí)"}\n` +

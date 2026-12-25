@@ -9,7 +9,7 @@ Un árbol de Navidad 3D hecho solo con caracteres y colores, controlado con la m
 | ✌️ Victoria o 👍 pulgar arriba | Caen los regalos debajo del árbol, con rebote |
 | 👋 Saludar (mano abierta de lado a lado) | Aparece "FELIZ NAVIDAD" con efecto de decodificación y confeti |
 | 👎 Pulgar abajo | Reinicia todo para repetir la toma |
-| 🤘 Cuernitos (índice y meñique arriba; también vale 🤟) | Oculta o muestra el panel de instrucciones, en cualquier momento |
+| ✊ Puño cerrado 2 segundos | Oculta o muestra el panel de instrucciones, en cualquier momento |
 
 Los pasos van en orden: árbol → regalos → saludo. Sobre la cámara se ve el seguimiento de los dedos (esqueleto de la mano con las puntas resaltadas) y el gesto que se está detectando; con `L` se oculta.
 
