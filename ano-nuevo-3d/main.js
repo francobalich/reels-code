@@ -678,7 +678,7 @@ function frame(now) {
 // ---------------------------------------------------------------- MediaPipe + gestos
 let camError = "", recognizer = null, lastVideoTime = -1, status = "Iniciando…", gestureLabel = "—", hudOn = true;
 let cand = null, candSince = 0, stableG = null;
-const HOLD = { open: 250, n3: 350, n2: 300, n1: 300, fist: 300, thumbup: 350, thumbdown: 500 };
+const HOLD = { open: 250, n3: 350, n2: 300, n1: 300, fist: 300, thumbup: 350, thumbdown: 500, rock: 500 };
 
 function fingers(lm) {
   const d = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y, lm[a].z - lm[b].z);
@@ -690,6 +690,7 @@ function fingers(lm) {
 function classify(name, f) {
   if (name === "Thumb_Up") return "thumbup";
   if (name === "Thumb_Down") return "thumbdown";
+  if (name === "ILoveYou" || (f.i && f.p && !f.m && !f.r)) return "rock"; // 🤘 o 🤟 (antes de contar dedos: 🤟 suma 3)
   if (name === "Closed_Fist" || f.n === 0) return "fist";
   if (name === "Open_Palm" || f.n >= 4) return "open";
   if (name === "Victory" || (f.n === 2 && f.i && f.m)) return "n2";
@@ -765,6 +766,7 @@ function onGesture(g, lm, now) {
   else if (g === "fist" && stage === 2 && digit === 1) boom();
   else if (g === "thumbup" && stage === 3 && now - boomStart > 1500) startToast();
   else if (g === "thumbdown" && stage > 0) reset();
+  else if (g === "rock") setHud(!hudOn); // 🤘 oculta o muestra la ayuda, en cualquier momento
 }
 
 let hudNext = 0;
@@ -781,7 +783,7 @@ function stageText() {
 function updateHud(now) {
   if (now < hudNext) return; hudNext = now + 120;
   hud.textContent =
-    `✋ ciudad   3·2·1 dedos → cuenta   ✊ ¡boom!   👍 brindis   👋 final   👌 fuego artificial   👎 reiniciar\n` +
+    `✋ ciudad   3·2·1 dedos → cuenta   ✊ ¡boom!   👍 brindis   👋 final   👌 fuego artificial   👎 reiniciar   🤘 ocultar/mostrar esto\n` +
     `[Espacio] avanzar · [P] fuego · [R] reiniciar · [G] grabar · [M] música · [C] cámara · [L] dedos · [S] datos · [H] ocultar\n` +
     `Estado: ${status}\nGesto: ${gestureLabel}\nPaso: ${stageText()}\n` +
     `Sonido: ${!sound.audioReady() ? "🔇 tocá una tecla o hacé clic para activarlo" : sound.isMusicOn() ? "🔊 música activada" : "🔈 música apagada (efectos sí)"}\n` +
