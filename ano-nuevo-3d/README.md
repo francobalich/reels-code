@@ -12,6 +12,7 @@ Una ciudad de noche hecha solo con caracteres, con fuegos artificiales y un brin
 | 👌 Pellizco (pulgar e índice juntos, resto de los dedos estirados) | Lanzás un fuego artificial desde donde está tu dedo, en cualquier momento |
 | ✋↔ Mano abierta moviéndose | Gira la botella y las copas |
 | 👎 Pulgar abajo | Reinicia todo |
+| ✊ Puño cerrado 2 segundos | Oculta o muestra el panel de instrucciones, en cualquier momento (el puño del ¡BOOM! no lo cambia) |
 
 ## Cómo correrlo
 
